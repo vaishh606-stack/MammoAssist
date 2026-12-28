@@ -83,9 +83,42 @@ st.markdown(
         color: #17263b;
       }
 
-      [data-testid="stSidebar"] { background: #101a2b; }
-      [data-testid="stSidebar"] * { color: #e9eef8 !important; }
-      [data-testid="stSidebar"] [data-baseweb="select"] * { color: #142033 !important; }
+      [data-testid="stSidebar"] {
+        background: #101a2b !important;
+        color: #e9eef8 !important;
+        color-scheme: dark;
+      }
+      [data-testid="stSidebar"] * {
+        color: #e9eef8 !important;
+      }
+      /* Streamlit radio option labels are rendered by BaseWeb and can keep
+         their default dark text even when the sidebar container is dark. */
+      [data-testid="stSidebar"] [data-testid="stRadio"] label,
+      [data-testid="stSidebar"] [data-testid="stRadio"] label *,
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"],
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] *,
+      [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stMarkdownContainer"],
+      [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stMarkdownContainer"] p,
+      [data-testid="stSidebar"] [data-testid="stRadio"] span {
+        color: #f1f5fb !important;
+        -webkit-text-fill-color: #f1f5fb !important;
+        opacity: 1 !important;
+      }
+      [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+      [data-testid="stSidebar"] h1,
+      [data-testid="stSidebar"] h2,
+      [data-testid="stSidebar"] h3,
+      [data-testid="stSidebar"] .stCaption,
+      [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #e9eef8 !important;
+        -webkit-text-fill-color: #e9eef8 !important;
+      }
+      /* Keep any select input readable if one is added to the sidebar. */
+      [data-testid="stSidebar"] [data-baseweb="select"] * {
+        color: #142033 !important;
+        -webkit-text-fill-color: #142033 !important;
+      }
 
       .hero { background: linear-gradient(120deg,#14253d 0%,#213d5c 65%,#285b70 100%);
               border-radius: 20px; padding: 26px 30px; color: white; margin-bottom: 18px; }
@@ -244,7 +277,7 @@ with st.sidebar:
     st.markdown("🟢 **Prototype UI**")
     st.markdown("⚪ **AI model: research scaffold**")
     st.markdown("⚪ **PACS: connection not checked**")
-    st.markdown("<span style='font-size:10px;color:#aab8ca'>LOCAL RESEARCH DEMO · v0.2.0</span>", unsafe_allow_html=True)
+    st.markdown("<span style='font-size:10px;color:#aab8ca'>LOCAL RESEARCH DEMO · v0.2.2</span>", unsafe_allow_html=True)
 
 # Header
 st.markdown(
