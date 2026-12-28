@@ -198,3 +198,17 @@ mammo_cds_starter/
 ├── Dockerfile
 └── docker-compose.yml
 ```
+
+
+## 9. Deploy the dashboard to Streamlit Community Cloud
+
+The Streamlit dashboard entry point is `app.py` in the repository root. The Community Cloud deployment form should use:
+
+- Repository: your GitHub repository (for example, `vaishh606-stack/MammoAssist`)
+- Branch: `main`
+- Main file path: `app.py`
+- Dependencies: root `requirements.txt` (detected automatically)
+
+For a private repository, sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with the GitHub account that owns the repository, then grant Streamlit access to private repositories under **Settings → Linked accounts → Source control**. The GitHub account must have admin permission on the repository. See [STREAMLIT_DEPLOYMENT.md](STREAMLIT_DEPLOYMENT.md) for the click-by-click checklist and [the official private-repository connection guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account).
+
+Do not deploy this research prototype with real patient data or hospital PACS access. Community Cloud is for hosting this demonstration dashboard; the local Orthanc, OHIF and FastAPI services are not automatically deployed by Streamlit Community Cloud.

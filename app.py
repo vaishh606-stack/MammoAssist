@@ -39,32 +39,74 @@ st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+      /* Lock the dashboard to a readable light canvas, even when the browser is in dark mode. */
+      :root { color-scheme: light; }
       html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
-      .stApp { background: #f4f6fa; }
+      .stApp,
+      [data-testid="stAppViewContainer"],
+      [data-testid="stMain"],
+      .main .block-container {
+        background: #f4f6fa !important;
+        color: #17263b !important;
+      }
+      .stApp { color-scheme: light; }
+
+      /* Explicit text colours prevent white-on-white text if a dark theme is inherited. */
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"],
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] p,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] li,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] strong,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] em,
+      [data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"],
+      [data-testid="stAppViewContainer"] label,
+      [data-testid="stAppViewContainer"] .stCaption,
+      [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
+        color: #17263b !important;
+      }
+      [data-testid="stAppViewContainer"] h1,
+      [data-testid="stAppViewContainer"] h2,
+      [data-testid="stAppViewContainer"] h3,
+      [data-testid="stAppViewContainer"] h4,
+      [data-testid="stAppViewContainer"] h5,
+      [data-testid="stAppViewContainer"] h6 {
+        color: #17263b !important;
+        font-family: 'Manrope', sans-serif !important;
+      }
+      [data-testid="stAppViewContainer"] input,
+      [data-testid="stAppViewContainer"] textarea,
+      [data-testid="stAppViewContainer"] [data-baseweb="select"] * {
+        color: #17263b !important;
+        background-color: #ffffff;
+      }
+      [data-testid="stAppViewContainer"] [data-testid="stDataFrame"] * {
+        color: #17263b;
+      }
+
       [data-testid="stSidebar"] { background: #101a2b; }
       [data-testid="stSidebar"] * { color: #e9eef8 !important; }
       [data-testid="stSidebar"] [data-baseweb="select"] * { color: #142033 !important; }
+
       .hero { background: linear-gradient(120deg,#14253d 0%,#213d5c 65%,#285b70 100%);
               border-radius: 20px; padding: 26px 30px; color: white; margin-bottom: 18px; }
-      .hero h1 { font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.15; margin: 0 0 8px 0; color: white; }
-      .hero p { color: #d6e3f1; margin: 0; font-size: 14px; }
-      .eyebrow { color: #8bd5cc; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 9px; }
+      .hero h1 { font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.15; margin: 0 0 8px 0; color: white !important; }
+      .hero p { color: #d6e3f1 !important; margin: 0; font-size: 14px; }
+      .eyebrow { color: #8bd5cc !important; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 9px; }
       .pill { display: inline-block; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 5px 10px;
-              font-size: 11px; color: #f6fcff; margin-top: 14px; }
+              font-size: 11px; color: #f6fcff !important; margin-top: 14px; }
       .metric { background: white; border: 1px solid #e5eaf1; border-radius: 15px; padding: 15px 17px; min-height: 91px; }
-      .metric-label { color: #68768a; font-size: 12px; margin-bottom: 8px; }
-      .metric-value { color: #17263b; font-family: 'Manrope',sans-serif; font-size: 24px; font-weight: 800; }
-      .metric-note { color: #8190a3; font-size: 11px; margin-top: 3px; }
+      .metric-label { color: #526176 !important; font-size: 12px; margin-bottom: 8px; }
+      .metric-value { color: #17263b !important; font-family: 'Manrope',sans-serif; font-size: 24px; font-weight: 800; }
+      .metric-note { color: #596a80 !important; font-size: 11px; margin-top: 3px; }
       .panel { background: white; border: 1px solid #e5eaf1; border-radius: 16px; padding: 18px 20px; }
-      .panel-title { font-family: 'Manrope',sans-serif; color: #17263b; font-size: 17px; font-weight: 800; margin-bottom: 3px; }
-      .muted { color: #718096; font-size: 12px; }
-      .view-label { font-size: 12px; font-weight: 700; color: #344761; letter-spacing: .4px; margin: 3px 0 7px 2px; }
+      .panel-title { font-family: 'Manrope',sans-serif; color: #17263b !important; font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+      .muted { color: #526176 !important; font-size: 12px; }
+      .view-label { font-size: 12px; font-weight: 700; color: #344761 !important; letter-spacing: .4px; margin: 3px 0 7px 2px; }
       .view-frame { background: #0c1421; border-radius: 12px; padding: 7px; }
-      .notice { background: #fff8e8; border: 1px solid #f4dfad; color: #795b1e; padding: 12px 14px; border-radius: 12px; font-size: 12px; }
-      .safe { background: #edf7f6; border: 1px solid #cde8e4; color: #245c58; padding: 12px 14px; border-radius: 12px; font-size: 12px; }
+      .notice { background: #fff8e8; border: 1px solid #f4dfad; color: #684b12 !important; padding: 12px 14px; border-radius: 12px; font-size: 12px; }
+      .safe { background: #edf7f6; border: 1px solid #cde8e4; color: #174b46 !important; padding: 12px 14px; border-radius: 12px; font-size: 12px; }
       div[data-testid="stMetric"] { background: white; border: 1px solid #e5eaf1; padding: 13px; border-radius: 14px; }
       .stButton > button { border-radius: 10px; font-weight: 700; }
-      h2, h3 { font-family: 'Manrope',sans-serif !important; color: #17263b !important; }
       footer { visibility: hidden; }
     </style>
     """,
