@@ -1,0 +1,57 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local databases, logs, and generated outputs
+*.sqlite3
+*.db
+*.log
+outputs/
+artifacts/*
+!artifacts/.gitkeep
+
+# Model weights and exported models (store separately if needed)
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Medical images and derived clinical data — never commit patient data
+*.dcm
+*.dicom
+*.ima
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+*.zip
+*.tar
+*.gz
+
+# Keep only dataset documentation/templates in the repository
+/datasets/**
+!/datasets/README.md
+!/datasets/manifest_template.csv
+
+# Keep the data directory empty except for its placeholder
+/data/**
+!/data/.gitkeep
+
+# Operating-system/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

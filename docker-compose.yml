@@ -1,0 +1,63 @@
+services:
+  orthanc:
+    image: jodogne/orthanc-plugins:1.13.1
+    container_name: mammoassist-orthanc
+    command: /etc/orthanc
+    ports:
+      - "127.0.0.1:8042:8042"
+      - "127.0.0.1:4242:4242"
+    volumes:
+      - ./configs/orthanc.json:/etc/orthanc/orthanc.json:ro
+      - orthanc-data:/var/lib/orthanc/db
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: mammoassist-api
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MAMMO_MODEL_PATH: ""
+      MAMMO_MODEL_MANIFEST: "/app/model_manifest.json"
+      API_CORS_ORIGINS: "http://localhost:8501"
+      ORTHANC_URL: "http://orthanc:8042"
+    volumes:
+      - ./model_manifest.json:/app/model_manifest.json:ro
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      - orthanc
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: mammoassist-dashboard
+    command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      MAMMO_MODEL_MANIFEST: "/app/model_manifest.json"
+      MAMMO_API_URL: "http://api:8000"
+      ORTHANC_URL: "http://orthanc:8042"
+    volumes:
+      - ./model_manifest.json:/app/model_manifest.json:ro
+      - ./artifacts:/app/artifacts:ro
+      - ./data:/app/data
+    depends_on:
+      - api
+      - orthanc
+    restart: unless-stopped
+
+  ohif:
+    image: ohif/app:v3.9.2
+    container_name: mammoassist-ohif
+    ports:
+      - "127.0.0.1:3000:80"
+    volumes:
+      - ./configs/ohif-app-config.js:/usr/share/nginx/html/app-config.js:ro
+    depends_on:
+      - orthanc
+    restart: unless-stopped
+
+volumes:
+  orthanc-data:

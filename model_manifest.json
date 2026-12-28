@@ -1,0 +1,21 @@
+{
+  "model_name": "MammoAssist-FourView-Research",
+  "model_version": "0.1.0-untrained",
+  "architecture": "FourViewFusionNet",
+  "input_name": "images",
+  "input_shape": [1, 4, 1, 1536, 768],
+  "input_view_order": ["LCC", "LMLO", "RCC", "RMLO"],
+  "input_range": [0.0, 1.0],
+  "outputs": {
+    "malignancy_logit": "raw uncalibrated logit; not a probability",
+    "density_logits": "four research class logits; class mapping must be defined during training",
+    "lesion_heatmaps": "raw localization logits; requires localization supervision"
+  },
+  "training_completed": false,
+  "patient_level_split_verified": false,
+  "external_validation_completed": false,
+  "calibration_completed": false,
+  "clinical_validation_completed": false,
+  "weights_file": null,
+  "notes": "Template only. Do not mark validation fields true without evidence and review."
+}
